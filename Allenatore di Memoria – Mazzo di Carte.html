@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Allenatore di Memoria – Mazzo di Carte</title>
+<meta name="claude:search" content="Sito per allenare la memorizzazione di un mazzo di carte con palazzo della memoria, link method e conversione fonetica. Include guida, schedario delle immagini personalizzabile, esercizi di richiamo, sequenze, coppie e statistiche. Simile a un trainer di mnemotecniche per memory sport.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--fg:#1b1f2a;--pn:#fff;--mut:#667085;--bd:#d9dce6;--acc:#4f7cff;--cs:1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--fg:#e8eaf2;--pn:#1b2030;--mut:#98a0b5;--bd:#2c3347}}
+:root[data-theme="dark"]{--bg:#11141b;--fg:#e8eaf2;--pn:#1b2030;--mut:#98a0b5;--bd:#2c3347}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:5.5rem}
+#app{max-width:60rem;margin:0 auto;padding:1rem}
+h1{font-size:1.6rem;margin:.2rem 0 .8rem}h2{font-size:1.2rem;margin:1.4rem 0 .4rem}h3{margin:1rem 0 .3rem}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:.8rem;padding:.9rem;margin:.7rem 0}
+.mut,small{color:var(--mut)}.c{text-align:center}
+button,select,input,textarea{font:inherit;color:var(--fg);background:var(--pn);border:1px solid var(--bd);border-radius:.6rem;padding:.55rem .8rem}
+button{cursor:pointer;min-height:2.6rem}button.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+button.g{background:#1f9d55;color:#fff;border-color:#1f9d55}button.r{background:#d64545;color:#fff;border-color:#d64545}
+button.s{padding:.2rem .6rem;min-height:0}button.big{width:100%;padding:.9rem;font-size:1.1rem;margin-top:.5rem}.chip{border-radius:2rem}
+.f{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.35rem 0;border-bottom:1px solid var(--bd)}
+.f input[type=text],.f input[type=number],.f select{width:50%;max-width:14rem}.f input[type=checkbox]{width:1.4rem;height:1.4rem}.f input[type=color]{padding:0;height:2.4rem;width:4rem}
+.show,.wrap,.slots,.opts,.prow,.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.show,.slots,.opts,.row{justify-content:center}.row{margin:.6rem 0}
+.it{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center}
+.tx{font-size:1.6rem;font-weight:700;text-align:center}.tx.big{font-size:2.4rem}
+.prompt{display:flex;justify-content:center;align-items:center;min-height:8rem;margin:.5rem 0}.sol{min-height:3rem}
+.o{min-width:6rem;min-height:3.2rem}.mini{display:flex;flex-direction:column;align-items:center}
+.hd{display:flex;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.bar{flex:1;height:.5rem;background:var(--bd);border-radius:1rem;overflow:hidden}.bar div{height:100%;width:0;background:var(--acc)}
+.fbk{padding:.8rem;border-radius:.6rem;text-align:center;margin:.5rem 0;font-size:1.1rem}.good{background:#1f9d5533;border:1px solid #1f9d55}.bad{background:#d6454533;border:1px solid #d64545}
+.sl{display:flex;flex-direction:column;align-items:center;min-width:calc(2.8rem*var(--cs));min-height:calc(4rem*var(--cs));border:2px dashed var(--bd);border-radius:.5rem;padding:.15rem;cursor:pointer}.sl.cur{border-color:var(--acc)}.sl.good,.sl.bad{border-style:solid}
+.pick{margin-top:.8rem}.prow{gap:.25rem;margin-bottom:.3rem;justify-content:center}.pk{padding:0;border:0;background:none;min-height:0}.pk.dim{opacity:.25}
+.cdn{font-size:7rem;text-align:center;font-weight:800;color:var(--acc)}
+.seg{display:flex}.seg button{flex:1;border-radius:0}.seg button.on{background:var(--acc);color:#fff}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{padding:.35rem;border-bottom:1px solid var(--bd);text-align:left}
+.ir{display:flex;align-items:center;gap:.6rem;padding:.3rem 0;border-bottom:1px solid var(--bd)}.ir code{min-width:2.5rem}.ir input{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.8rem,1fr));gap:.5rem}
+.tile{height:5.2rem;display:flex;align-items:center;justify-content:center;border-radius:.5rem;border:2px solid var(--bd);background:var(--acc);color:#fff;padding:.2rem;font-size:.95rem;word-break:break-word;text-align:center;cursor:pointer}.tile.up{background:var(--pn);color:var(--fg)}.tile.ok{border-color:#1f9d55}
+.pc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:calc(2.7rem*var(--cs));height:calc(3.7rem*var(--cs));background:#fff;border:1px solid #b8bccb;border-radius:.4rem;font-size:calc(1rem*var(--cs));line-height:1.1}
+.pc b{font-size:1.05em}.pc i{font-style:normal;font-size:1.25em}.pc.minimal{border:2px solid currentColor;border-radius:.15rem}
+.pc.big{width:calc(4.6rem*var(--cs));height:calc(6.4rem*var(--cs));font-size:calc(1.7rem*var(--cs))}
+.noanim *{transition:none!important;animation:none!important}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pn);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#nav button{flex:1;border:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:.72rem;padding:.4rem .1rem;color:var(--mut)}#nav button span{font-size:1.3rem}#nav button.on{color:var(--acc);font-weight:700}
+#toast{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:#222;color:#fff;padding:.6rem 1rem;border-radius:.6rem;display:none;z-index:9;max-width:90%;text-align:center}
+textarea{width:100%;min-height:6rem}
+</style></head><body>
+<div id="app"></div><div id="toast"></div><nav id="nav"></nav>
+<script>
+const LS='memcarte_v1',$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const DECKS={poker:{n:'Poker (52 carte)',suits:['h','d','c','s'],ranks:['A','2','3','4','5','6','7','8','9','10','J','Q','K']},
+ ital:{n:'Carte italiane (40)',suits:['co','sp','de','ba'],ranks:['1','2','3','4','5','6','7','F','C','R']}};
+const SU={h:['♥','Cuori',1],d:['♦','Quadri',1],c:['♣','Fiori',0],s:['♠','Picche',0],co:['🍷','Coppe',0],sp:['⚔️','Spade',0],de:['🪙','Denari',0],ba:['🪵','Bastoni',0]};
+const W='Cesso,Gita,Cena,Cima,Gerry,Gelo,Gigi,Cicca,Giove,Cibo,Casa,Gatto,Cane,Gomma,Carro,Collo,Gucci,Cocco,Cavo,Capo,Fosso,Fata,Phon,Fumo,Faro,Filo,Foca,Fuoco,Fave,Fobia,Pesce,Botte,Pane,Piuma,Pera,Palla,Bacio,Pacco,Bava,Papa'.split(',');
+const DICT={};W.forEach((w,i)=>DICT[60+i]=w);
+const DEF={deck:'poker',theme:'auto',acc:'#4f7cff',fs:100,cs:100,style:'classic',four:false,anim:true,snd:false,
+ digits:{h:6,d:7,c:8,s:9,co:6,sp:7,de:8,ba:9},ord:'suit',ten0:true,ace1:true,sn:{},ss:{},suitOn:{},rankOn:{},tol:1,
+ names:{'2c':'Phon','3s':'Piuma','4h':'Gerry Scotti','Ad':'Gatto','7s':'Pacco','4d':'Carro'},ex:{},cards:{},hist:[]};
+const DEFQ={from:'card',to:'name',mode:'type',n:20,perQ:0,opts:4,fb:0,weak:false};
+const DEFS={n:10,disp:'one',tpc:2,study:0,chunk:3,show:'card',rec:'order',qn:5,k:2,cd:3,rt:0};
+const DEFM={pairs:8,pair:'name',peek:3,delay:1};
+const DEF_={qa:DEFQ,seq:DEFS,mem:DEFM};
+let S=load(),V='guide',TAB='qa',Z=null,Q=null,M=null,IF='all',IE=false;
+function load(){try{return Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(LS))||{})}catch(e){return structuredClone(DEF)}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nz=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',3500)}
+let AC;function beep(ok){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?660:200;g.gain.value=.1;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.15)}catch(e){}}
+function applyS(){const r=document.documentElement;r.style.fontSize=S.fs+'%';r.style.setProperty('--cs',S.cs/100);r.style.setProperty('--acc',S.acc);if(S.theme==='auto')r.removeAttribute('data-theme');else r.dataset.theme=S.theme;r.classList.toggle('noanim',!S.anim)}
+/* mazzo */
+const dk=()=>DECKS[S.deck],sSym=id=>S.ss[id]||SU[id][0],sNm=id=>S.sn[id]||SU[id][1];
+function rv(r){if(S.deck==='poker'){if(r==='A')return S.ace1?'1':'A';if(r==='10')return S.ten0?'0':'10';return r}
+ if(r==='F')return'8';if(r==='C')return'9';if(r==='R')return S.ten0?'0':'10';return r}
+function allCards(){const o=[];dk().suits.forEach(s=>dk().ranks.forEach(r=>{const v=rv(r),d=S.digits[s];o.push({k:r+s,r,s,code:S.ord==='suit'?d+v:v+d})}));return o}
+const cards=()=>allCards().filter(c=>S.suitOn[c.s]!==false&&S.rankOn[c.r]!==false);
+const cardOf=k=>allCards().find(c=>c.k===k);
+const alts=c=>(S.names[c.k]||'').split('/').map(x=>x.trim()).filter(Boolean),nm=c=>alts(c)[0]||'';
+const okName=(inp,c)=>{const x=nz(inp);return !!x&&alts(c).some(a=>{const y=nz(a);return x===y||(y.length>3&&lev(x,y)<=S.tol)})};
+function ce(c,cls=''){const col=S.four?({h:'#d33',d:'#27c',c:'#2a2',s:'#222'}[c.s]||'#222'):(SU[c.s][2]?'#d33':'#222');return `<span class="pc ${S.style} ${cls}" style="color:${col}"><b>${c.r}</b><i>${sSym(c.s)}</i></span>`}
+const val=(c,w)=>w==='card'?ce(c,'big'):`<span class="tx">${esc(w==='code'?c.code:nm(c)||c.code)}</span>`;
+function hist(e,sc,of,sec){S.hist=[{t:Date.now(),e,sc,of,sec},...S.hist].slice(0,60);save()}
+function result(t,l,x,b){$('#app').innerHTML=`<h1>${t}</h1><div class="pn c"><div class="tx">${l}</div></div>${x}<div class="row">${b}</div>`}
+const SB=`<button class="p" onclick="startSeq()">Ripeti</button><button onclick="go('ex')">Torna agli esercizi</button>`;
+/* campi */
+const gp=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+function sp(p,v){const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]]??={};o[a[a.length-1]]=v;save()}
+function fld(l,p,t,o={},d){let v=gp(p);if(v===undefined)v=d;const a=`data-p="${p}" data-t="${t}"${o.r?' data-r=1':''} onchange="chg(this)"`;let i;
+ if(t==='chk')i=`<input type=checkbox ${v?'checked':''} ${a}>`;
+ else if(t==='sel')i=`<select ${a}>${o.o.map(x=>`<option value="${x[0]}" ${x[0]==v?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+ else i=`<input type=${t==='num'?'number':t==='col'?'color':'text'} value="${esc(v??'')}" ${o.min!=null?'min='+o.min:''} ${o.max!=null?'max='+o.max:''} ${o.step?'step='+o.step:''} ${a}>`;
+ return `<label class="f"><span>${l}</span>${i}</label>`}
+function chg(e){const t=e.dataset.t;sp(e.dataset.p,t==='chk'?e.checked:t==='num'?(parseFloat(e.value)||0):e.value);applyS();if(e.dataset.r)render()}
+function arm(b,f){if(b.dataset.a){f();return}b.dataset.a=1;const t=b.textContent;b.textContent='Sicuro? Tocca ancora';setTimeout(()=>{b.dataset.a='';b.textContent=t},3000)}
+/* navigazione */
+const NAV=[['guide','📖','Guida'],['img','🖼️','Immagini'],['ex','🎯','Esercizi'],['stat','📊','Statistiche'],['set','⚙️','Impostazioni']];
+function stopAll(){[Z&&Z.tm,Z&&Z.rtm,Q&&Q.tm,Q&&Q.at].forEach(t=>{clearTimeout(t);clearInterval(t)});Z=null;Q=null;M=null}
+function go(v){stopAll();V=v;render();scrollTo(0,0)}
+function render(){applyS();$('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${V===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('');({guide:vGuide,img:vImg,ex:vEx,stat:vStat,set:vSet})[V]()}
+/* GUIDA */
+function vGuide(){const d=dk(),ex=allCards().find(c=>c.k==='2c')||allCards()[1];
+$('#app').innerHTML=`<h1>🧠 Allenatore di Memoria</h1>
+<div class="pn"><p>Qui impari a memorizzare l’ordine di un intero mazzo. Il metodo si basa su tre mosse: <b>trasformare ogni carta in un’immagine</b>, <b>legare le immagini in piccole storie</b> (link method) e <b>collocare ogni storia in un luogo</b> del tuo palazzo della memoria. Il sito ti dà gli strumenti per costruire il tuo schedario e allenarti in ogni modo. Ti servono già le basi: link method, palazzo della memoria, conversione fonetica e schedario mentale.</p></div>
+<h2>1. Dalla carta a un numero</h2><div class="pn"><p>Ogni carta diventa una coppia di cifre: <b>seme + valore</b>. Ai semi si assegna una cifra. Il trucco è usare 6‑7‑8‑9 nell’ordine <i>cuori‑quadri‑fiori‑picche</i> (come “quando fuori piove”), perché le iniziali richiamano il suono delle cifre nella conversione fonetica:</p>
+<ul><li>Cuori → C dolce = 6</li><li>Quadri → suono duro (K) = 7</li><li>Fiori → F = 8</li><li>Picche → P = 9</li></ul>
+<p>Asso = 1, dal 2 al 9 il valore stesso, il 10 vale 0. Ad esempio ${ce(ex)} diventa <b>${ex.code}</b> con le tue impostazioni attuali. Le cifre dei semi: ${d.suits.map(s=>`${sSym(s)} ${sNm(s)} = <b>${S.digits[s]}</b>`).join(' · ')}.</p></div>
+<h2>2. Dal numero a un’immagine</h2><div class="pn"><p>Con la conversione fonetica (0 = S/Z, 1 = T/D, 2 = N, 3 = M, 4 = R, 5 = L, 6 = C‑G dolci, 7 = C‑G dure/K, 8 = F/V, 9 = P/B) ogni numero diventa una parola concreta. Esempi: 82 = <i>Phon</i>, 93 = <i>Piuma</i>, 64 = <i>Gerry Scotti</i>, 71 = <i>Gatto</i>, 97 = <i>Pacco</i>, 74 = <i>Carro</i>. Nella pagina <b>Immagini</b> costruisci il tuo schedario (puoi anche partire dalle parole suggerite).</p></div>
+<h2>3. Le figure (J, Q, K)</h2><div class="pn"><p>Per le 12 figure si usano le <b>categorie</b>: a ogni seme una categoria di persone (cuori = famiglia, quadri = amici, fiori = personaggi famosi, picche = persone che non sopporti). Il valore dice chi: Q = donna adulta, K = uomo adulto, J = giovane. Queste persone non devono comparire nello schedario 60–99, altrimenti due carte avrebbero la stessa immagine; possono stare altrove nel tuo schedario 00–99.</p></div>
+<h2>4. Storie e palazzo</h2><div class="pn"><p>Ora hai 52 immagini. Prendi <b>3 carte per volta</b>, legale in una storia e visualizzala in un locus: 17 loci da 3 carte più l’ultima carta (o 2+2 sugli ultimi due loci). Esempio: Phon (2♣) che fa volare una Piuma (3♠) sulla testa di Gerry Scotti (4♥), tutto nel primo locus. All’inizio ci vorranno minuti, poi i tempi scendono in fretta.</p></div>
+<h2>5. Altri mazzi</h2><div class="pn"><p>Con le carte italiane (40) basta una cifra per seme; le figure Fante, Cavallo e Re valgono 8‑9‑10, quindi non servono le categorie. Cambia mazzo da <b>Impostazioni</b>.</p></div>
+<h2>Come allenarti qui</h2><div class="pn"><ol><li><b>Immagini</b>: assegna un nome a ogni carta (anche più varianti separate da “/”, o interi gruppi in un colpo).</li><li><b>Esercizi → Domande</b>: impara le associazioni carta ⇄ codice ⇄ immagine fino a rispondere al volo.</li><li><b>Sequenze</b>: parti da 10 carte, poi a gruppi di 3, poi il mazzo intero. Prova anche posizioni, successiva/precedente e carta mancante.</li><li><b>Coppie</b> per ripassare giocando. Controlla i punti deboli in <b>Statistiche</b>.</li></ol>
+<p class="mut">Tutto è modificabile in Impostazioni. I dati restano sul tuo dispositivo: usa il backup per spostarli. Metodo ispirato all’articolo di Laser Mind sulla memorizzazione di un mazzo di carte.</p></div>`}
+/* IMMAGINI */
+function vImg(){const d=dk(),L=allCards().filter(c=>(IF==='all'||c.s===IF)&&(!IE||!nm(c))),n=allCards().filter(nm).length;
+$('#app').innerHTML=`<h1>Schedario delle immagini</h1><p class="mut">Assegna un’immagine a ogni carta. Più varianti accettate si separano con “/”. Immagini assegnate: ${n} su ${allCards().length}.</p>
+<div class="pn"><h3>Assegnazione a gruppi</h3><p class="mut">Seleziona semi e valori, scrivi un nome e applicalo a tutto il gruppo (es. tutti i Re = “Papà”).</p>
+<div class="wrap">${d.suits.map(s=>`<label><input type=checkbox class="bs" value="${s}"> ${sSym(s)}</label>`).join('')}</div>
+<div class="wrap">${d.ranks.map(r=>`<label><input type=checkbox class="br" value="${r}"> ${r}</label>`).join('')}</div>
+<input id="bn" type="text" placeholder="Nome per il gruppo" style="width:100%;margin:.5rem 0"><div class="row"><button class="p" onclick="bulk(0)">Applica a tutte</button><button onclick="bulk(1)">Solo a quelle vuote</button></div></div>
+<div class="pn"><div class="row"><button onclick="sugg(0)">Compila le vuote con parole suggerite</button><button onclick="arm(this,()=>sugg(1))">Sovrascrivi con suggerite</button><button onclick="arm(this,clearNames)">Svuota tutto</button></div><p class="mut c">Le parole suggerite coprono i codici 60–99 (mazzo da 52 con le cifre predefinite).</p></div>
+<div class="pn"><div class="f"><span>Mostra</span><select onchange="IF=this.value;render()"><option value="all">Tutti i semi</option>${d.suits.map(s=>`<option value="${s}" ${IF===s?'selected':''}>${sSym(s)} ${sNm(s)}</option>`).join('')}</select></div>
+<label class="f"><span>Solo carte senza immagine</span><input type=checkbox ${IE?'checked':''} onchange="IE=this.checked;render()"></label>
+${L.map(c=>`<div class="ir">${ce(c)}<code>${esc(c.code)}</code><input type="text" value="${esc(S.names[c.k]||'')}" placeholder="Immagine per ${esc(c.code)}" onchange="setName('${c.k}',this.value)"></div>`).join('')}</div>
+<div class="pn"><h3>Importa / esporta immagini</h3><textarea id="io" placeholder="JSON delle immagini"></textarea><div class="row"><button onclick="$('#io').value=JSON.stringify(S.names)">Esporta</button><button onclick="impNames()">Importa</button></div></div>`}
+function setName(k,v){v=v.trim();if(v)S.names[k]=v;else delete S.names[k];save()}
+function bulk(onlyEmpty){const ss=$$('.bs:checked').map(e=>e.value),rr=$$('.br:checked').map(e=>e.value),v=$('#bn').value.trim();
+ if(!ss.length||!rr.length||!v)return toast('Seleziona almeno un seme, un valore e scrivi un nome.');
+ let n=0;allCards().filter(c=>ss.includes(c.s)&&rr.includes(c.r)).forEach(c=>{if(onlyEmpty&&S.names[c.k])return;S.names[c.k]=v;n++});save();render();toast(n+' carte aggiornate')}
+function sugg(over){let n=0;allCards().forEach(c=>{const w=DICT[+c.code];if(w&&(over||!S.names[c.k])){S.names[c.k]=w;n++}});save();render();toast(n?n+' immagini inserite':'Nessun codice 60–99 in questo mazzo')}
+function clearNames(){S.names={};save();render()}
+function impNames(){try{Object.assign(S.names,JSON.parse($('#io').value));save();render();toast('Importato')}catch(e){toast('JSON non valido')}}
+/* ESERCIZI */
+const PRE={qa:[['Carta → Immagine',{from:'card',to:'name',mode:'type'}],['Immagine → Carta',{from:'name',to:'card',mode:'choice'}],['Carta → Codice',{from:'card',to:'code',mode:'type'}],['Codice → Carta',{from:'code',to:'card',mode:'choice'}],['Codice → Immagine',{from:'code',to:'name',mode:'type'}],['Immagine → Codice',{from:'name',to:'code',mode:'type'}],['Flashcard',{from:'card',to:'name',mode:'reveal'}],['Scelta multipla',{from:'card',to:'name',mode:'choice'}],['Sprint 5 s',{from:'card',to:'code',mode:'choice',perQ:5,n:30}],['Punti deboli',{weak:true,n:15}]],
+ seq:[['Mazzo intero',{n:0,disp:'one',tpc:3}],['Mazzo a gruppi di 3',{n:0,disp:'chunks',chunk:3,tpc:2}],['Sequenza breve (10)',{n:10,disp:'one',tpc:2}],['Studio libero (10)',{n:10,disp:'all',study:0}],['Posizioni',{n:10,rec:'pos'}],['Carta successiva',{n:10,rec:'next'}],['Carta precedente',{n:10,rec:'prev'}],['Carta mancante',{rec:'missing',k:2,study:30}]],
+ mem:[['Facile (6)',{pairs:6}],['Medio (12)',{pairs:12}],['Difficile (26) sul codice',{pairs:26,pair:'code'}]]};
+function pre(t,i){S.ex[t]=Object.assign({},DEF_[t],PRE[t][i][1]);save();render()}
+const FW=[['card','Carta'],['code','Codice'],['name','Immagine']];
+function forms(){const q='ex.qa.',s='ex.seq.',m='ex.mem.';
+ if(TAB==='qa')return fld('Domanda','ex.qa.from','sel',{o:FW},DEFQ.from)+fld('Risposta','ex.qa.to','sel',{o:FW},DEFQ.to)+fld('Modalità','ex.qa.mode','sel',{o:[['type','Scrivi'],['choice','Scelta multipla'],['reveal','Mostra e autovaluta']]},DEFQ.mode)+fld('Numero domande (0 = tutte)',q+'n','num',{min:0},DEFQ.n)+fld('Tempo per domanda, s (0 = libero)',q+'perQ','num',{min:0},DEFQ.perQ)+fld('Opzioni (scelta multipla)',q+'opts','num',{min:2,max:8},DEFQ.opts)+fld('Avanza da solo dopo (s, 0 = no)',q+'fb','num',{min:0,step:.5},DEFQ.fb)+fld('Più spesso le carte deboli',q+'weak','chk',{},DEFQ.weak)+dk().suits.map(x=>fld('Includi '+sSym(x)+' '+sNm(x),q+'sx.'+x,'chk',{},true)).join('');
+ if(TAB==='seq')return fld('Carte (0 = mazzo intero)',s+'n','num',{min:0},DEFS.n)+fld('Presentazione','ex.seq.disp','sel',{o:[['one','Una alla volta'],['chunks','A gruppi'],['all','Tutte insieme']]},DEFS.disp)+fld('Secondi per carta (0 = manuale)',s+'tpc','num',{min:0,step:.1},DEFS.tpc)+fld('Carte per gruppo',s+'chunk','num',{min:1},DEFS.chunk)+fld('Studio “tutte insieme”, s (0 = libero)',s+'study','num',{min:0},DEFS.study)+fld('Cosa vedi','ex.seq.show','sel',{o:[['card','Carta'],['cardcode','Carta + codice'],['cardname','Carta + immagine'],['name','Solo immagine'],['code','Solo codice']]},DEFS.show)+fld('Richiamo','ex.seq.rec','sel',{o:[['order','In ordine'],['pos','Posizioni'],['next','Carta successiva'],['prev','Carta precedente'],['missing','Carte mancanti']]},DEFS.rec)+fld('Domande (posizioni/successiva/prec.)',s+'qn','num',{min:1},DEFS.qn)+fld('Carte mancanti',s+'k','num',{min:1},DEFS.k)+fld('Conto alla rovescia, s',s+'cd','num',{min:0},DEFS.cd)+fld('Limite richiamo, s (0 = nessuno)',s+'rt','num',{min:0},DEFS.rt);
+ return fld('Coppie',m+'pairs','num',{min:2,max:26},DEFM.pairs)+fld('Abbina carta con','ex.mem.pair','sel',{o:[['name','Immagine'],['code','Codice']]},DEFM.pair)+fld('Anteprima iniziale, s',m+'peek','num',{min:0},DEFM.peek)+fld('Tempo prima di rigirare, s',m+'delay','num',{min:.2,step:.1},DEFM.delay)}
+function vEx(){const T=[['qa','Domande'],['seq','Sequenze'],['mem','Coppie']];
+$('#app').innerHTML=`<h1>Esercizi</h1><div class="seg">${T.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';render()">${l}</button>`).join('')}</div>
+<p class="mut">Scegli un preset, modifica ciò che vuoi e premi Avvia.</p><div class="wrap">${PRE[TAB].map((p,i)=>`<button class="chip" onclick="pre('${TAB}',${i})">${p[0]}</button>`).join('')}</div>
+<div class="pn">${forms()}</div><button class="p big" onclick="${{qa:'startQA',seq:'startSeq',mem:'startMem'}[TAB]}()">▶ Avvia</button>`}
+/* DOMANDE */
+function startQA(){const cf=Object.assign({},DEFQ,S.ex.qa||{});if(cf.from===cf.to)return toast('Domanda e risposta devono essere diverse.');
+ let pool=cards().filter(c=>cf.sx?.[c.s]!==false);if(cf.from==='name'||cf.to==='name')pool=pool.filter(nm);
+ if(pool.length<2)return toast('Servono almeno 2 carte (con immagine se la usi). Vai su Immagini.');
+ if(cf.to==='card'&&cf.mode==='type')cf.mode='choice';
+ const w=c=>{const t=S.cards[c.k];return cf.weak?(t?1+(t.ko+1)/(t.ok+t.ko+1)*8:6):1},N=cf.n>0?cf.n:pool.length;let bag=[];const qs=[];
+ while(qs.length<N){if(!bag.length)bag=[...pool];let r=Math.random()*bag.reduce((a,c)=>a+w(c),0),i=0;for(;i<bag.length-1;i++){r-=w(bag[i]);if(r<0)break}qs.push(bag.splice(i,1)[0])}
+ Q={cf,pool,qs,i:0,ok:0,bad:[],t0:Date.now()};showQ()}
+function showQ(){const{cf,qs,i}=Q;if(i>=qs.length)return endQ();const c=qs[i];Q.c=c;Q.done=false;
+ let b=`<div class="hd"><span>${i+1}/${qs.length}</span><span>✔ ${Q.ok}</span>${cf.perQ?'<div class="bar"><div id="tb"></div></div>':''}<button class="s" onclick="endQ()">Fine</button></div><div class="prompt">${val(c,cf.from)}</div><div id="ans">`;
+ if(cf.mode==='type')b+=`<input id="ti" style="width:100%;margin-bottom:.5rem" autocomplete="off" autocapitalize="off" placeholder="Risposta"><button class="p big" onclick="subQ()">Controlla</button>`;
+ else if(cf.mode==='choice'){const ops=shuf([c,...shuf(Q.pool.filter(x=>x!==c&&val(x,cf.to)!==val(c,cf.to))).slice(0,Math.max(1,cf.opts-1))]);b+=`<div class="opts">${ops.map(o=>`<button class="o" onclick="pickQ('${o.k}')">${val(o,cf.to)}</button>`).join('')}</div>`}
+ else b+=`<button class="p big" onclick="revQ()">Mostra risposta</button>`;
+ $('#app').innerHTML=b+'</div>';clearInterval(Q.tm);
+ if(cf.perQ){const t0=Date.now();Q.tm=setInterval(()=>{const f=(Date.now()-t0)/1000/cf.perQ,e=$('#tb');if(e)e.style.width=Math.max(0,100-f*100)+'%';if(f>=1){clearInterval(Q.tm);ansQ(false,true)}},100)}
+ const ti=$('#ti');if(ti){ti.focus();ti.onkeydown=e=>{if(e.key==='Enter')subQ()}}}
+function subQ(){if(Q.done)return;const v=$('#ti').value,c=Q.c;ansQ(Q.cf.to==='code'?nz(v)===nz(c.code):okName(v,c))}
+function pickQ(k){if(!Q.done)ansQ(k===Q.c.k)}
+function revQ(){$('#ans').innerHTML=`<div class="prompt sol">${val(Q.c,Q.cf.to)}</div><div class="row"><button class="g" onclick="ansQ(true)">Lo sapevo ✔</button><button class="r" onclick="ansQ(false)">Non lo sapevo ✘</button></div>`}
+function ansQ(ok,to){if(Q.done)return;Q.done=true;clearInterval(Q.tm);const c=Q.c,t=S.cards[c.k]||={ok:0,ko:0};if(ok){t.ok++;Q.ok++}else{t.ko++;Q.bad.push(c)}save();beep(ok);
+ $('#ans').innerHTML=`<div class="fbk ${ok?'good':'bad'}">${ok?'Corretto!':to?'Tempo scaduto':'Sbagliato'}${ok?'':'<br>Risposta: '+val(c,Q.cf.to)}</div><button class="p big" id="nx" onclick="nextQ()">Avanti</button>`;$('#nx').focus();
+ if(Q.cf.fb>0){const idx=Q.i;Q.at=setTimeout(()=>{if(Q&&Q.i===idx)nextQ()},Q.cf.fb*1000)}}
+function nextQ(){clearTimeout(Q.at);Q.i++;showQ()}
+function endQ(){clearInterval(Q.tm);clearTimeout(Q.at);const a=Q.ok+Q.bad.length,sec=Math.round((Date.now()-Q.t0)/1000);if(a)hist('Domande',Q.ok,a,sec);
+ result('Risultato',`${Q.ok}/${a} (${a?Math.round(Q.ok/a*100):0}%) in ${sec}s`,Q.bad.length?`<h3>Da ripassare</h3><div class="wrap">${Q.bad.map(c=>`<div class="mini">${ce(c)}<small>${esc(c.code)} ${esc(nm(c))}</small></div>`).join('')}</div>`:'',`<button class="p" onclick="startQA()">Ripeti</button>${Q.bad.length?'<button onclick="retryBad()">Solo errori</button>':''}<button onclick="go(\'ex\')">Torna agli esercizi</button>`)}
+function retryBad(){Q={...Q,qs:shuf(Q.bad),i:0,ok:0,bad:[],t0:Date.now()};showQ()}
+/* SEQUENZE */
+function startSeq(){const cf=Object.assign({},DEFS,S.ex.seq||{}),pool=cards();let seq,miss=[];
+ if(pool.length<3)return toast('Servono almeno 3 carte nel mazzo.');
+ if(cf.rec==='missing'){const k=Math.max(1,Math.min(cf.k,pool.length-2));miss=shuf(pool).slice(0,k);seq=shuf(pool.filter(c=>!miss.includes(c)))}
+ else seq=shuf(pool).slice(0,cf.n>0?Math.min(cf.n,pool.length):pool.length);
+ if(cf.rec!=='order'&&cf.rec!=='missing'&&seq.length<3)return toast('Servono almeno 3 carte.');
+ Z={cf,seq,miss,pool,t0:Date.now(),disp:cf.rec==='missing'?'all':cf.disp};
+ if(cf.cd>0){let i=cf.cd;const t=()=>{if(!Z)return;if(i<=0)return phase();$('#app').innerHTML=`<div class="cdn">${i}</div><p class="c">Preparati…</p>`;i--;Z.tm=setTimeout(t,1000)};t()}else phase()}
+function itm(c,big){const s=Z.cf.show,cc=ce(c,big?'big':'');return s==='card'?cc:s==='cardcode'?cc+`<div class="tx">${esc(c.code)}</div>`:s==='cardname'?cc+`<div class="tx">${esc(nm(c))}</div>`:`<div class="tx ${big?'big':''}">${esc(s==='name'?nm(c)||c.code:c.code)}</div>`}
+function phase(){const cf=Z.cf,seq=Z.seq,size=Z.disp==='one'?1:Z.disp==='chunks'?Math.max(1,cf.chunk):seq.length,secs=Z.disp==='all'?cf.study:cf.tpc*size,G=Math.ceil(seq.length/size);let g=0;
+ const step=()=>{if(!Z)return;if(g>=G){Z.tShow=Date.now()-Z.t0;return recall()}
+  const part=seq.slice(g*size,g*size+size);
+  $('#app').innerHTML=`<div class="hd"><span>${Z.disp==='all'?'Memorizza':'Gruppo '+(g+1)+'/'+G}</span><span>${Math.min(seq.length,g*size+size)}/${seq.length}</span><button class="s" onclick="Z.adv(1)">Salta</button></div>${secs>0?'<div class="bar"><div id="tb"></div></div>':''}<div class="show" style="margin:1rem 0">${part.map((c,i)=>`<div class="it">${size>1&&Z.disp!=='all'?'<small>'+(g*size+i+1)+'</small>':''}${itm(c,size<=6)}</div>`).join('')}</div><button class="p big" onclick="Z.adv()">${g+1>=G?'Fatto, ricordo!':'Avanti ▶'}</button>`;
+  if(secs>0){const b=$('#tb');b.style.transition=`width ${secs}s linear`;setTimeout(()=>{b.style.width='100%'},30);Z.tm=setTimeout(()=>Z.adv(),secs*1000)}};
+ Z.adv=all=>{clearTimeout(Z.tm);g=all?G:g+1;step()};step()}
+function picker(sel,fn){return `<div class="pick">${dk().suits.filter(s=>S.suitOn[s]!==false).map(s=>`<div class="prow">${dk().ranks.filter(r=>S.rankOn[r]!==false).map(r=>`<button class="pk ${sel.has(r+s)?'dim':''}" onclick="${fn}('${r+s}')">${ce({r,s})}</button>`).join('')}</div>`).join('')}</div>`}
+function rtBar(fn){const rt=Z.cf.rt;if(!rt)return;if(!Z.rt0){Z.rt0=Date.now();Z.rtm=setTimeout(fn,rt*1000)}const b=$('#tb');if(!b)return;const e=(Date.now()-Z.rt0)/1000;b.style.width=Math.min(100,e/rt*100)+'%';setTimeout(()=>{b.style.transition=`width ${Math.max(0,rt-e)}s linear`;b.style.width='100%'},30)}
+function recall(){Z.t1=Date.now();if(Z.cf.rec==='order')return recOrder();if(Z.cf.rec==='missing')return recMiss();recQs()}
+function recOrder(){const n=Z.seq.length,a=Z.ans||(Z.ans=Array(n).fill(null)),y=scrollY,cur=a.indexOf(null);
+ $('#app').innerHTML=`<div class="hd"><span>Richiama in ordine</span><span>${a.filter(Boolean).length}/${n}</span>${Z.cf.rt?'<div class="bar"><div id="tb"></div></div>':''}</div><div class="slots">${a.map((x,i)=>`<div class="sl ${i===cur?'cur':''}" onclick="rmAt(${i})"><small>${i+1}</small>${x?ce(cardOf(x)):''}</div>`).join('')}</div><div class="row"><button onclick="Z.ans=null;recOrder()">Svuota</button><button class="p" onclick="gradeOrder()">Consegna</button></div>${picker(new Set(a),'putC')}`;scrollTo(0,y);rtBar(gradeOrder)}
+function putC(k){const a=Z.ans;if(a.includes(k))return;const i=a.indexOf(null);if(i<0)return;a[i]=k;recOrder()}
+function rmAt(i){Z.ans[i]=null;recOrder()}
+function gradeOrder(){clearTimeout(Z.rtm);const s=Z.seq,a=Z.ans||Array(s.length).fill(null);let ok=0;
+ const cells=s.map((c,i)=>{const g=a[i]===c.k,t=S.cards[c.k]||={ok:0,ko:0};if(g){ok++;t.ok++}else t.ko++;return `<div class="sl ${g?'good':'bad'}"><small>${i+1}</small>${a[i]?ce(cardOf(a[i])):'—'}${g?'':'<div>'+ce(c)+'</div>'}</div>`}).join('');
+ save();const sec=Math.round((Date.now()-Z.t0)/1000);hist('Sequenza '+s.length,ok,s.length,sec);
+ result('Risultato',`${ok}/${s.length} al posto giusto`,`<p class="c mut">Memorizzazione: ${Math.round(Z.tShow/1000)}s. Sotto ogni errore vedi la carta corretta.</p><div class="slots">${cells}</div>`,SB)}
+function recMiss(){const k=Z.miss.length,a=Z.ans||(Z.ans=[]),y=scrollY;
+ $('#app').innerHTML=`<div class="hd"><span>Quali carte mancavano?</span><span>${a.length}/${k}</span>${Z.cf.rt?'<div class="bar"><div id="tb"></div></div>':''}</div><div class="slots">${a.map(x=>`<div class="sl" onclick="togM('${x}')">${ce(cardOf(x))}</div>`).join('')}</div><div class="row"><button class="p" onclick="gradeMiss()">Consegna</button></div>${picker(new Set(a),'togM')}`;scrollTo(0,y);rtBar(gradeMiss)}
+function togM(k){const a=Z.ans,i=a.indexOf(k);if(i>=0)a.splice(i,1);else if(a.length<Z.miss.length)a.push(k);recMiss()}
+function gradeMiss(){clearTimeout(Z.rtm);const mk=Z.miss.map(c=>c.k),a=Z.ans||[],ok=a.filter(x=>mk.includes(x)).length;
+ mk.forEach(k=>{const t=S.cards[k]||={ok:0,ko:0};a.includes(k)?t.ok++:t.ko++});save();hist('Carta mancante',ok,mk.length,Math.round((Date.now()-Z.t0)/1000));
+ result('Risultato',`${ok}/${mk.length} carte mancanti trovate`,`<h3>Mancavano</h3><div class="slots">${Z.miss.map(c=>ce(c)).join('')}</div><h3>Hai indicato</h3><div class="slots">${a.map(x=>ce(cardOf(x))).join('')||'—'}</div>`,SB)}
+function recQs(){const n=Z.seq.length,rec=Z.cf.rec;
+ if(!Z.qs){const lo=rec==='prev'?1:0,hi=rec==='next'?n-2:n-1;let cand=[];for(let i=lo;i<=hi;i++)cand.push(i);cand=shuf(cand);Z.qs=cand.slice(0,Math.max(1,Math.min(Z.cf.qn,cand.length))).map(i=>({i,t:rec==='pos'?(Math.random()<.5?'at':'where'):rec}));Z.qi=0;Z.sc=0}
+ if(Z.qi>=Z.qs.length){hist('Sequenza '+rec,Z.sc,Z.qs.length,Math.round((Date.now()-Z.t0)/1000));return result('Risultato',`${Z.sc}/${Z.qs.length} risposte giuste`,'',SB)}
+ const q=Z.qs[Z.qi],s=Z.seq;let ask,inp;
+ if(q.t==='at'){ask=`Che carta c’era in posizione <b>${q.i+1}</b>?`;inp=picker(new Set(),'qAns')}
+ else if(q.t==='where'){ask=`In che posizione era ${ce(s[q.i],'big')}?`;inp=`<input id="ti" type="number" inputmode="numeric" min=1 max=${n} style="width:100%;margin-bottom:.5rem"><button class="p big" onclick="qAns(+$('#ti').value)">Conferma</button>`}
+ else{ask=`Quale carta veniva subito ${q.t==='next'?'dopo':'prima di'} ${ce(s[q.i],'big')}?`;inp=picker(new Set(),'qAns')}
+ $('#app').innerHTML=`<div class="hd"><span>${Z.qi+1}/${Z.qs.length}</span><span>✔ ${Z.sc}</span></div><div class="prompt c">${ask}</div><div id="ans">${inp}</div>`}
+function qAns(v){const q=Z.qs[Z.qi],s=Z.seq,ak=q.t==='at'?s[q.i].k:q.t==='next'?(s[q.i+1]||{}).k:q.t==='prev'?(s[q.i-1]||{}).k:null,ok=q.t==='where'?v===q.i+1:v===ak,k=ak||s[q.i].k,t=S.cards[k]||={ok:0,ko:0};
+ if(ok){Z.sc++;t.ok++}else t.ko++;save();beep(ok);
+ $('#ans').innerHTML=`<div class="fbk ${ok?'good':'bad'}">${ok?'Corretto!':'Sbagliato'}${ok?'':'<br>Risposta: '+(q.t==='where'?'posizione '+(q.i+1):ce(cardOf(ak),'big'))}</div><button class="p big" id="nx" onclick="Z.qi++;recQs()">Avanti</button>`;$('#nx').focus()}
+/* COPPIE */
+function startMem(){const cf=Object.assign({},DEFM,S.ex.mem||{});let pool=cards();if(cf.pair==='name')pool=pool.filter(nm);const P=Math.min(cf.pairs,pool.length);
+ if(P<2)return toast('Servono almeno 2 carte (con immagine se la usi). Vai su Immagini.');
+ const ch=shuf(pool).slice(0,P);M={cf,tiles:shuf(ch.flatMap(c=>[{c,t:'c'},{c,t:'v'}])),open:[],done:new Set(),mv:0,t0:Date.now(),lock:cf.peek>0,P};drawMem();
+ if(cf.peek>0)M.tm=setTimeout(()=>{if(M){M.lock=false;drawMem()}},cf.peek*1000)}
+function drawMem(){const up=i=>M.lock&&M.cf.peek>0&&M.mv===0&&!M.open.length&&!M.done.size?true:M.open.includes(i)||M.done.has(M.tiles[i].c.k);
+ $('#app').innerHTML=`<div class="hd"><span>Mosse: ${M.mv}</span><span>${M.done.size}/${M.P}</span><button class="s" onclick="go('ex')">Fine</button></div><div class="grid">${M.tiles.map((x,i)=>{const u=up(i);return `<div class="tile ${u?'up':''} ${M.done.has(x.c.k)?'ok':''}" onclick="flip(${i})">${u?(x.t==='c'?ce(x.c):esc(M.cf.pair==='name'?nm(x.c):x.c.code)):'?'}</div>`}).join('')}</div>`}
+function flip(i){if(M.lock||M.open.includes(i)||M.done.has(M.tiles[i].c.k))return;M.open.push(i);
+ if(M.open.length<2)return drawMem();M.mv++;const[a,b]=M.open.map(j=>M.tiles[j].c.k);
+ if(a===b){M.done.add(a);M.open=[];beep(true);drawMem();if(M.done.size===M.P){const sec=Math.round((Date.now()-M.t0)/1000);hist('Coppie ('+M.mv+' mosse)',M.P,M.P,sec);result('Fatto!',`${M.P} coppie in ${M.mv} mosse e ${sec}s`,'',`<button class="p" onclick="startMem()">Ripeti</button><button onclick="go('ex')">Torna agli esercizi</button>`)}}
+ else{M.lock=true;beep(false);drawMem();M.tm=setTimeout(()=>{if(M){M.open=[];M.lock=false;drawMem()}},M.cf.delay*1000)}}
+/* STATISTICHE */
+function vStat(){const H=S.hist,tot=H.reduce((a,h)=>[a[0]+h.sc,a[1]+h.of],[0,0]);
+ const rows=allCards().map(c=>({c,t:S.cards[c.k]})).filter(x=>x.t&&x.t.ok+x.t.ko>0).map(x=>({...x,p:x.t.ok/(x.t.ok+x.t.ko)})).sort((a,b)=>a.p-b.p).slice(0,60);
+ $('#app').innerHTML=`<h1>Statistiche</h1><div class="pn c"><div class="tx">${H.length} sessioni · ${tot[1]?Math.round(tot[0]/tot[1]*100):0}% di risposte giuste</div></div>
+ <h2>Ultime sessioni</h2><div class="pn"><table class="tbl">${H.slice(0,20).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('it-IT')}</td><td>${esc(h.e)}</td><td>${h.sc}/${h.of}</td><td>${h.sec}s</td></tr>`).join('')||'<tr><td>Ancora nessuna sessione.</td></tr>'}</table></div>
+ <h2>Carte più difficili</h2><div class="pn"><table class="tbl">${rows.map(x=>`<tr><td>${ce(x.c)}</td><td>${esc(x.c.code)}</td><td>${esc(nm(x.c))}</td><td>${Math.round(x.p*100)}% (${x.t.ok}/${x.t.ok+x.t.ko})</td></tr>`).join('')||'<tr><td>Nessun dato.</td></tr>'}</table></div>
+ <div class="row"><button onclick="arm(this,()=>{S.hist=[];S.cards={};save();render()})">Azzera statistiche</button></div>`}
+/* IMPOSTAZIONI */
+function vSet(){const d=dk(),oc={r:1};
+ $('#app').innerHTML=`<h1>Impostazioni</h1>
+ <h2>Aspetto</h2><div class="pn">${fld('Tema','theme','sel',{o:[['auto','Automatico'],['light','Chiaro'],['dark','Scuro']],r:1},'auto')}${fld('Colore principale','acc','col',{},DEF.acc)}${fld('Dimensione testo, %','fs','num',{min:70,max:160,step:5},100)}${fld('Dimensione carte, %','cs','num',{min:60,max:200,step:10},100)}${fld('Stile carte','style','sel',{o:[['classic','Classico'],['minimal','Minimale']]},'classic')}${fld('Semi a quattro colori','four','chk',{},false)}${fld('Animazioni','anim','chk',{},true)}${fld('Suoni','snd','chk',{},false)}</div>
+ <h2>Mazzo</h2><div class="pn">${fld('Tipo di mazzo','deck','sel',{o:Object.entries(DECKS).map(([k,v])=>[k,v.n]),r:1},'poker')}${d.suits.map(s=>fld('Includi '+sSym(s)+' '+sNm(s),'suitOn.'+s,'chk',{},true)).join('')}<div class="wrap" style="padding:.5rem 0">${d.ranks.map(r=>fld('Includi valore '+r,'rankOn.'+r,'chk',{},true)).join('')}</div>${d.suits.map(s=>fld('Nome seme '+sSym(s),'sn.'+s,'txt',{},SU[s][1])+fld('Simbolo seme '+SU[s][1],'ss.'+s,'txt',{},SU[s][0])).join('')}</div>
+ <h2>Codifica</h2><div class="pn">${d.suits.map(s=>fld('Cifra per '+sSym(s)+' '+sNm(s),'digits.'+s,'txt',{},String(DEF.digits[s]))).join('')}${fld('Ordine nel codice','ord','sel',{o:[['suit','Prima il seme'],['value','Prima il valore']]},'suit')}${fld('Il 10 vale 0','ten0','chk',{},true)}${fld('Asso = 1','ace1','chk',{},true)}${fld('Tolleranza errori di battitura (0–3)','tol','num',{min:0,max:3},1)}<p class="mut">Esempio: ${allCards().slice(0,3).map(c=>ce(c)+' → '+esc(c.code)).join(' · ')}. Le cifre predefinite (6‑7‑8‑9, come nella guida) fanno coincidere iniziale del seme e suono della cifra.</p></div>
+ <h2>Backup dati</h2><div class="pn"><textarea id="bk" placeholder="Backup JSON"></textarea><div class="row"><button onclick="$('#bk').value=JSON.stringify(S)">Esporta tutto</button><button onclick="impAll()">Importa</button><button onclick="arm(this,resetAll)">Ripristina tutto</button></div></div>`}
+function impAll(){try{S=Object.assign(structuredClone(DEF),JSON.parse($('#bk').value));save();render();toast('Importato')}catch(e){toast('JSON non valido')}}
+function resetAll(){S=structuredClone(DEF);save();render()}
+render();
+</script></body></html>
